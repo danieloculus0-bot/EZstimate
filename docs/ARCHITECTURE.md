@@ -38,3 +38,11 @@ See [MATERIAL_INTELLIGENCE.md](MATERIAL_INTELLIGENCE.md). The local Python app u
 ## ERP-neutral purchase requisitions
 
 See [ERP_PURCHASE_REQUESTS.md](ERP_PURCHASE_REQUESTS.md). The canonical `axiom.purchase_request.v1` material/job request schema and approval SHA-256 separate request generation, human approval and dispatch. The `ERP_ADAPTER` transport contract currently supports offline JSON/CSV outbox and configured HTTPS JSON delivery, with stable request IDs and no automatic retry for uncertain network outcomes. Native ERP purchase-requisition response mapping/acceptance receipts and an authenticated enterprise RBAC approval directory are **not implemented**. The static Pages demo does not dispatch purchases.
+
+## Pricing EZ CAM process plans (PDF-to-production)
+
+`ezstimate/cam_route.py` prices an `ezcam.process_plan.v1` (contract: EZ CAM `docs/PDF_TO_PRODUCTION.md`). Milling operations become `machining` minutes from the plan's known cycle time (setup minutes excluded, since setup is a lot cost); press-brake operations become `brake` bends and laser operations `laser` cut length from the plan's metrics. Every rate comes from the caller, keyed by route process. Unknown CAM quantities are errors unless a person supplies an override, which is labeled as such on the priced line. Time components the CAM estimate excluded are returned as warnings. The plan checksum is re-verified and only review-required plans are priced; the result carries the CAM plan id and hash so a quote can be traced back to the method and drawing.
+
+```bash
+python -m ezstimate.cam_route plan.json pricing.json
+```
