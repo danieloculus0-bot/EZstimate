@@ -1,11 +1,11 @@
-# EZstimate architecture and evidence contract
+# EZ Estimate architecture and evidence contract
 
 ## System of record and responsibilities
 
 - **ForgeVault/PDM** is the future controlled source for drawing revisions, file identities, immutable versions and document hashes. Alpha users upload copies manually; no live PDM API integration is claimed.
-- **EZstimate** parses selectable PDF text, scans likely title-block regions and material-grade tokens, recognizes machine-readable PDF tables and CSV/XLSX BOM columns, reports candidates with source filenames/page or row, and builds costed *drafts*.
-- **Axiom** owns released ERP estimate/job/PO entities and production actuals. EZstimate now stores **draft/approved purchase requests** in a local SQLite audit log; with an explicitly configured outbound adapter, approved PRs are exported to a file outbox or delivered to a configured HTTPS endpoint. This is not a supplier PO, native ERP acceptance, or unauthorized ERP database mutation.
-- **BEAN Core** can receive actual observation events when installed in the same local environment and explicitly enabled via `EZSTIMATE_BEAN_DB`. This is implemented through `bean.integration.BeanReasoningLayer.record_event`, **not** a mock LLM answer. Observations retain source names, candidate field values and reference locations. The default review list remains clearly identified as EZstimate deterministic checks, not autonomous BEAN inference.
+- **EZ Estimate** parses selectable PDF text, scans likely title-block regions and material-grade tokens, recognizes machine-readable PDF tables and CSV/XLSX BOM columns, reports candidates with source filenames/page or row, and builds costed *drafts*.
+- **Axiom** owns released ERP estimate/job/PO entities and production actuals. EZ Estimate now stores **draft/approved purchase requests** in a local SQLite audit log; with an explicitly configured outbound adapter, approved PRs are exported to a file outbox or delivered to a configured HTTPS endpoint. This is not a supplier PO, native ERP acceptance, or unauthorized ERP database mutation.
+- **BEAN Core** can receive actual observation events when installed in the same local environment and explicitly enabled via `EZSTIMATE_BEAN_DB`. This is implemented through `bean.integration.BeanReasoningLayer.record_event`, **not** a mock LLM answer. Observations retain source names, candidate field values and reference locations. The default review list remains clearly identified as EZ Estimate deterministic checks, not autonomous BEAN inference.
 
 ## Pricing formula and critical unknowns
 
@@ -29,7 +29,7 @@ Public tests use synthetic values and artifacts. Keep company drawings, customer
 
 ## Tested Axiom import
 
-Axiom's local module at superforge/integrations/ezstimate_quote.py imports an explicit EZstimate draft quote proposal. The caller must supply the exact released ForgeVault file bytes and manifest; Axiom checks SHA-256 and independently recalculates numeric costs. It persists the source record, exact version UUID, release-package number and proposal digest. Conflicting use of a quote number is refused and successful re-import is idempotent. Only review_required quotes can enter this path; no public HTTP write endpoint or purchase order is created. CI independently checks the real ForgeVault/EZstimate/Axiom/BEAN handoff on both Windows and Linux. The release state originates at ForgeVault and is not cryptographically authenticated by merely possessing its JSON manifest.
+Axiom's local module at superforge/integrations/ezstimate_quote.py imports an explicit EZ Estimate draft quote proposal. The caller must supply the exact released ForgeVault file bytes and manifest; Axiom checks SHA-256 and independently recalculates numeric costs. It persists the source record, exact version UUID, release-package number and proposal digest. Conflicting use of a quote number is refused and successful re-import is idempotent. Only review_required quotes can enter this path; no public HTTP write endpoint or purchase order is created. CI independently checks the real ForgeVault/EZstimate/Axiom/BEAN handoff on both Windows and Linux. The release state originates at ForgeVault and is not cryptographically authenticated by merely possessing its JSON manifest.
 
 ## Price Memory and Material Forecast (implemented 2026-10-20)
 
