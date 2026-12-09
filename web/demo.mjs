@@ -93,7 +93,7 @@ function renderBean(){
   const box=$("bean-findings");clean(box);
   if(!st.documents.length&&!st.lines.length){box.append(make("p","Load documents to inspect source and process assumptions."));return;}
   for(const finding of result.notes)box.append(make("div",finding,"advice"));
-  box.append(make("small","EZstimate local deterministic reviewer, not BEAN Core."));
+  box.append(make("small","EZ Estimate local deterministic reviewer, not BEAN Core."));
 }
 function renderAll(){
   const issues=reviewDocuments(st.documents);
@@ -140,7 +140,7 @@ function exportDraft(){
     local_advisory:localAdvisory(st.documents,st.lines,st.quote),
     integration:"browser-only; BEAN Core not invoked"};
   const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}));
-  const a=make("a");a.href=url;a.download="EZstimate_DRAFT.json";document.body.append(a);a.click();a.remove();
+  const a=make("a");a.href=url;a.download="EZ_Estimate_DRAFT.json";document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
   message("Exported JSON draft. Human verification and approval still required.");
 }
