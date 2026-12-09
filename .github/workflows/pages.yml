@@ -1,4 +1,4 @@
-name: Deploy EZstimate browser demo
+name: Deploy EZ Estimate browser demo
 on:
   push:
     branches: [main]
