@@ -1,21 +1,19 @@
-# EZstimate
+# EZ Estimate
 
-### [OPEN THE INTERACTIVE EZSTIMATE DEMO](https://danieloculus0-bot.github.io/EZstimate/)
 
-[Demo deployment and tests](https://github.com/danieloculus0-bot/EZstimate/actions/workflows/pages.yml) · [Demo source](web/demo.html) · [Full repository](https://github.com/danieloculus0-bot/EZstimate)
 
 **Browser demo:** Load a synthetic RFQ, upload selectable-text PDF drawings and POs, import a CSV BOM, identify material and revision conflicts, enter manufacturing costs, calculate a draft quote, and view BEAN-style local review findings. The browser demo is separate from the Python application and does **not** invoke a live BEAN Core or ERP connector. The deployment workflow must pass for GitHub Pages to serve the site.
 
 
 **Manufacturing estimating workbench · engineering suite · experimental alpha**
 
-EZstimate is a local-first manufacturing quote tool. It accepts customer drawings, BOMs, and purchase-order PDFs, proposes traceable fields for human review, calculates quotes from explicitly provided costs, and can journal reviewed observations into **real BEAN Core** when that installation is available. It does not invent material prices, process times, or approval decisions.
+EZ Estimate is a local-first manufacturing quote tool. It accepts customer drawings, BOMs, and purchase-order PDFs, proposes traceable fields for human review, calculates quotes from explicitly provided costs, and can journal reviewed observations into **real BEAN Core** when that installation is available. It does not invent material prices, process times, or approval decisions.
 
 The interface uses the BEAN green / charcoal shared engineering-suite theme. See `docs/ARCHITECTURE.md` for ForgeVault, Axiom, and BEAN boundaries.
 
 ## Price Memory + Material Forecast (new local module)
 
-EZstimate now remembers verified, dated material prices from supplier quotes, purchase orders and invoices using a **persistent local SQLite database**. Search by exact ERP material key and unit; see supplier/source/age, and explicitly copy a matching **per-each** price into a draft quote line. Other purchase units require a real per-part yield conversion before pricing.
+EZ Estimate now remembers verified, dated material prices from supplier quotes, purchase orders and invoices using a **persistent local SQLite database**. Search by exact ERP material key and unit; see supplier/source/age, and explicitly copy a matching **per-each** price into a draft quote line. Other purchase units require a real per-part yield conversion before pricing.
 
 The new **Material Forecast** panel refreshes **BLS steel and aluminum PPI data** automatically every 24 hours while the local server runs, and **EIA US diesel data** when `EIA_API_KEY` is configured. It also supports manual supplier lead-time and sentiment observations, generating transparent **market-pressure watches**. It does not invent future material prices or silently raise a customer's quote. The optional **real BEAN Core** bridge can journal market observations and the new **frozen forecast-versus-invoice scorecard**, recording hits and misses against later exact-matching invoices. This is evidence-based evaluation, not trained forecasting or automatic price changes.
 
@@ -62,7 +60,7 @@ python -m unittest discover -s tests -v
 
 ## Verified engineering-suite wiring (2026-10-20)
 
-The independently packaged estimating engine now has a tested local handoff to Axiom Beta: the real ForgeVault release service supplies checksum-verified PDF bytes and a specific version/package; EZstimate extracts revision/material candidates and computes explicit-cost draft pricing; the Axiom importer independently recomputes the quoted total and retains the exact source version, digest and itemized quote evidence. Axiom's Quoting screen displays the linked drawing and revision identifiers. The BEAN observation is recorded using EZstimate's actual optional BEAN Core journal interface.
+The independently packaged estimating engine now has a tested local handoff to Axiom Beta: the real ForgeVault release service supplies checksum-verified PDF bytes and a specific version/package; EZ Estimate extracts revision/material candidates and computes explicit-cost draft pricing; the Axiom importer independently recomputes the quoted total and retains the exact source version, digest and itemized quote evidence. Axiom's Quoting screen displays the linked drawing and revision identifiers. The BEAN observation is recorded using EZ Estimate's actual optional BEAN Core journal interface.
 
 [Cross-platform integration workflow](https://github.com/danieloculus0-bot/Axiom_Beta/actions/workflows/ezstimate-suite-wiring.yml) passed on Windows and Linux and [Axiom PR #16](https://github.com/danieloculus0-bot/Axiom_Beta/pull/16) merged. The Axiom importer is a local Python API, not an unauthenticated shop-network connector or an automatic quote approval. This implementation also shares the BEAN Gothic Lime design tokens (charcoal #0F1113 and lime #79DE4B) while keeping quote arithmetic separate from BEAN reasoning.
 
