@@ -1,6 +1,6 @@
 # Material Forecast and price memory integration (alpha)
 
-This is the next module inside EZstimate, not a second disconnected estimate calculator.
+This is the next module inside EZ Estimate, not a second disconnected estimate calculator.
 
 ## What's implemented
 
@@ -39,9 +39,9 @@ Invoke-RestMethod -Uri http://127.0.0.1:8765/api/pricing/prices -Method POST -Co
 
 ## Reuse of the earlier Material Intelligence Dashboard (MID)
 
-MID already contained the correct operational entities: normalized material keys, shortage quantity and value, forecast need windows, job due dates, supplier lead times, PO commitments and market pressure. EZstimate should reuse this **data contract** rather than trying to treat every spreadsheet field as a historical purchasing price.
+MID already contained the correct operational entities: normalized material keys, shortage quantity and value, forecast need windows, job due dates, supplier lead times, PO commitments and market pressure. EZ Estimate should reuse this **data contract** rather than trying to treat every spreadsheet field as a historical purchasing price.
 
-| MID field family | EZstimate responsibility | Avoid |
+| MID field family | EZ Estimate responsibility | Avoid |
 | --- | --- | --- |
 | Material part / normalized key / grade / shape | Exact lookup key and supported normalized catalog metadata | Treating A36 alone as a unique purchasable item |
 | Job, customer, part, due date / need window | Quote demand and timing, linked to Axiom | Confusing an assembly BOM with purchased stock |

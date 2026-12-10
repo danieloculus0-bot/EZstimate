@@ -1,6 +1,6 @@
 # ERP-neutral purchase request approval and delivery
 
-EZstimate's local purchasing workbench can draft material requests and, **after a recorded human approval**, route them through a configured delivery adapter. A request is NOT a supplier PO, and a successful file/HTTP transport is NOT proof that the target ERP created a requisition.
+EZ Estimate's local purchasing workbench can draft material requests and, **after a recorded human approval**, route them through a configured delivery adapter. A request is NOT a supplier PO, and a successful file/HTTP transport is NOT proof that the target ERP created a requisition.
 
 ## Flow
 
