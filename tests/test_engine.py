@@ -79,8 +79,8 @@ class EstimateTests(unittest.TestCase):
             self.assertFalse(journal([], price_quote({}), local_review([], price_quote({})))["connected"])
 
     def test_pdf_text_and_title_block(self):
-        import fitz
-        pdf = fitz.open()
+        import beanpdf
+        pdf = beanpdf.open()
         p = pdf.new_page(width=600, height=800)
         p.insert_text((330, 600), "MATERIAL: ASTM A36")
         p.insert_text((330, 620), "PART NO: PR-100")
@@ -95,8 +95,8 @@ class EstimateTests(unittest.TestCase):
 class SpatialDrawingRegressionTests(unittest.TestCase):
     """Public synthetic layouts; customer drawings are never checked in."""
     def fake_print(self, material=True, bom=False):
-        import fitz
-        doc=fitz.open()
+        import beanpdf
+        doc=beanpdf.open()
         page=doc.new_page(width=792,height=612)
         for x,y,s,size in [(715,498,"REV",5),(726,498,"C",7),
                            (704,520,"NO",5),(714,520,"987654",9),

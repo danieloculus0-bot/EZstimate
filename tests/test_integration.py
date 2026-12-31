@@ -1,6 +1,6 @@
 import io
 import unittest
-import fitz
+import beanpdf
 
 from ezstimate.engine import inspect_document, review_package
 from ezstimate.server import app
@@ -8,7 +8,7 @@ from ezstimate.server import app
 
 class IntegrationTests(unittest.TestCase):
     def test_po_pdf_fields(self):
-        pdf = fitz.open()
+        pdf = beanpdf.open()
         page = pdf.new_page(width=600, height=800)
         page.insert_text((310, 590), "PURCHASE ORDER # PO-2026")
         page.insert_text((310, 610), "PART NO: BR-200")

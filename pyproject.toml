@@ -5,6 +5,6 @@ build-backend = "setuptools.build_meta"
 name = "ezstimate"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["flask>=3.0,<4", "pymupdf>=1.24,<2", "openpyxl>=3.1,<4"]
+dependencies = ["flask>=3.0,<4", "beanpdf @ git+https://github.com/danieloculus0-bot/Axiom_Beta@085411af98de7a7214d6309406fe3ac4e6637b8d#subdirectory=components/beanpdf", "openpyxl>=3.1,<4"]
 [tool.setuptools]
 packages = ["ezstimate"]

@@ -40,7 +40,7 @@ python -m pip install -e .
 python -m ezstimate.server
 ```
 
-Open http://127.0.0.1:8765. For PDF uploads, PyMuPDF is required and installed with the package; scanned image-only drawings require separate OCR and are flagged rather than silently assumed. Spreadsheet BOMs require openpyxl.
+Open http://127.0.0.1:8765. For PDF uploads, BEANPDF is required and installed with the package (its source repository needs authorized access); scanned image-only drawings require separate OCR and are flagged rather than silently assumed. Spreadsheet BOMs require openpyxl.
 
 To persist quote observations into an **installed BEAN Core**, set `EZSTIMATE_BEAN_DB` to a local BEAN SQLite path and ensure `bean` is importable in the same Python environment, then run the server. Without both, the UI explicitly labels the review **local checks only**.
 

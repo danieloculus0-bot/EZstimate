@@ -137,7 +137,7 @@ def spatial_pdf_bom(page,source,number):
         matches=[(x,y) for x,y,s in words if s.upper()==key and
                  y<r.height*.5 and x>r.width*.45]
         if matches: heads[key]=min(matches,key=lambda z:z[1])
-    # PyMuPDF may join adjacent column labels into a single "ITEMQTY" word,
+    # The reader may join adjacent column labels into a single "ITEMQTY" word,
     # even when the source PDF drew them as separate labels. Recover only
     # this known header pair within an otherwise aligned upper-page table.
     if "ITEM" not in heads or "QTY" not in heads:
@@ -206,16 +206,16 @@ def inspect_document(filename, content):
     if ext != ".pdf":
         raise ValueError("Supported files: PDF, CSV and XLSX")
     try:
-        import fitz
+        import beanpdf
     except ImportError as exc:
-        raise RuntimeError("PyMuPDF must be installed") from exc
+        raise RuntimeError("BEANPDF must be installed") from exc
     regions, text, bom, spatial_fields = [], [], [], {}
-    with fitz.open(stream=content, filetype="pdf") as pdf:
+    with beanpdf.open(stream=content, filetype="pdf") as pdf:
         if pdf.is_encrypted or len(pdf) > 100:
             raise ValueError("Supply unlocked PDFs with 100 pages or fewer")
         for n, page in enumerate(pdf, 1):
             rect = page.rect
-            crop = fitz.Rect(rect.x0+rect.width*.48, rect.y0+rect.height*.62, rect.x1, rect.y1)
+            crop = beanpdf.Rect(rect.x0+rect.width*.48, rect.y0+rect.height*.62, rect.x1, rect.y1)
             regions.append({"text": page.get_text("text", clip=crop, sort=True),
                             "page": n, "region": "lower-right title block"})
             whole = page.get_text("text", sort=True)

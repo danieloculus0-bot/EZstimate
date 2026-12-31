@@ -1,6 +1,6 @@
 """Synthetic tests for source-backed fabrication candidates."""
 import unittest
-import fitz
+import beanpdf
 from ezstimate.fabrication import extract_fabrication_features
 from ezstimate.engine import inspect_document
 
@@ -30,7 +30,7 @@ class FabricationCandidatesTests(unittest.TestCase):
         self.assertIsNone(weld["attributes"]["length"])
 
     def test_pdf_intake_exposes_candidates_not_prices_or_geometry_claims(self):
-        doc = fitz.open()
+        doc = beanpdf.open()
         page = doc.new_page()
         page.insert_text((72, 100), "2 BENDS R.250 90 DEG")
         page.insert_text((72, 120), "1/4 FILLET WELD LENGTH 8 IN")
